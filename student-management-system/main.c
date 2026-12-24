@@ -131,7 +131,7 @@ void estatistica(struct ficha aluno[], int quantidade, int comp[])
                 printf("Dos(as) alunos(as):\n%s\n", aluno[i].nome);
             }
         }
-        printf("a menor nota da turma foi: %.2f", menor);
+        printf("a menor nota da turma foi: %.2f\n", menor);
         for (int i = 0; i < quantidade; i++)
         {
             if (aluno[i].nota == menor)
@@ -209,6 +209,11 @@ void cadastrar(struct ficha aluno[], int *quantidade)
 }
 void mostarAlunos(struct ficha aluno[], int quantidade)
 {
+    if (quantidade <= 0)
+    {
+        printf("Não há alunos cadastrados\n");
+        return;
+    }
     for (int i = 0; i < quantidade; i++)
     {
         printf("%s\n", aluno[i].nome);
@@ -217,6 +222,12 @@ void mostarAlunos(struct ficha aluno[], int quantidade)
 
 void alterarNota(struct ficha aluno[], int quantidade)
 {
+    if (quantidade <= 0)
+    {
+        printf("Não há alunos cadastrados\n");
+        return;
+    }
+    
     int pos = procurador(aluno, quantidade);
     if (pos == -1)
     {
@@ -240,6 +251,28 @@ void alterarNota(struct ficha aluno[], int quantidade)
     }
 }
 
+void excluirAluno(struct ficha aluno[], int *quantidade)
+{
+    if (*quantidade == 0)
+    {
+        printf("Não há alunos cadastrados\n");
+        return;
+    }
+    int pos = procurador(aluno, *quantidade);
+    if (pos == -1)
+    {
+        printf("Esse aluno não foi cadastrado\n");
+    }
+    else
+    {
+        printf("Aluno %s excluído\n", aluno[pos].nome);
+        for (int i = pos; i < *quantidade - 1; i++)
+        {
+            aluno[i] = aluno[i + 1];
+        }
+        (*quantidade)--;
+    }
+}
 
 int main()
 {
@@ -252,7 +285,7 @@ int main()
     struct ficha aluno[MAX];
     while (sair == 0)
     {
-        printf("Qual opção deseja selecionar?\n1 - Cadastrar alunos\n2 - Mostrar alunos cadastrados\n3 - Consultar estatísticas\n4 - Alterar nota\n5 - Sair\n");
+        printf("Qual opção deseja selecionar?\n1 - Cadastrar alunos\n2 - Mostrar alunos cadastrados\n3 - Consultar estatísticas\n4 - Alterar nota\n5 - Excluir aluno\n6 - Sair\n");
         scanf("%d", &desc);
 
         switch (desc)
@@ -269,8 +302,11 @@ int main()
         case 4:
             alterarNota(aluno, quantidade);
             break;
-        case 5:
+        case 6:
             sair++;
+            break;
+        case 5:
+            excluirAluno(aluno, &quantidade);
             break;
         default:
             printf("Opção inválida\n");

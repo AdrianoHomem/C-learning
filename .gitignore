@@ -11,3 +11,4 @@
 
 # Arquivos temporários
 *.tmp
+.vscode/tasks.json
