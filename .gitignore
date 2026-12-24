@@ -1,0 +1,13 @@
+
+# Executáveis
+*.exe
+*.out
+
+# Arquivos objeto
+*.o
+
+# Arquivos de compilação
+*.obj
+
+# Arquivos temporários
+*.tmp
